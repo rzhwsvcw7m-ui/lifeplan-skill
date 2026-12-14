@@ -88,6 +88,60 @@
     padding:10px;border-radius:10px;font-size:13.5px;cursor:pointer;transition:.15s}
   .add-subj:hover{background:rgba(91,140,255,.08);border-color:var(--brand)}
 @media(max-width:560px){.subj{grid-template-columns:1fr 1fr 30px;}.s-lv{grid-column:span 2}}
+
+/* ===== 移动端整体适配 ===== */
+@media(max-width:760px){
+  .wrap{padding:18px 13px 64px}
+  header.top{gap:10px;margin-bottom:18px}
+  .logo{width:36px;height:36px;font-size:18px}
+  header.top h1{font-size:17px}
+  header.top p{font-size:12px}
+  .card{padding:16px 14px;border-radius:14px}
+
+  /* 步骤条：横向可滑动，不换行挤压 */
+  .steps{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:0 0 auto;min-width:76px;font-size:11.5px;padding:7px 10px}
+
+  /* 目标类型：单列 */
+  .types{grid-template-columns:1fr}
+
+  /* 两列表单 → 单列 */
+  .row{grid-template-columns:1fr}
+
+  /* 强度三列 → 单列 */
+  .intensity{grid-template-columns:1fr}
+
+  /* iOS 聚焦不放大：输入框字号≥16px */
+  input,select,textarea{font-size:16px}
+
+  /* 按钮纵向堆叠、全宽，方便拇指点 */
+  .btns{flex-direction:column;gap:10px}
+  .btns button{width:100%}
+  .btn-primary{flex:none}
+
+  /* 表格横向滚动，避免撑破屏幕 */
+  table{display:block;overflow-x:auto;white-space:normal;-webkit-overflow-scrolling:touch;
+    font-size:12.5px}
+  th,td{white-space:nowrap}
+
+  /* 科目行：手机改纵向堆叠，删除键绝对定位右上角 */
+  .subj{display:flex;flex-direction:column;gap:8px;padding:11px 40px 11px 11px;position:relative}
+  .s-del{position:absolute;top:11px;right:11px;width:30px;height:30px}
+  .s-lv{width:100%}
+  .s-lv .lv{flex:1}
+
+  .ics-box pre{max-height:200px;font-size:11px}
+  h2.sec{font-size:16px}
+}
+
+/* 超小屏（≤380px）再收紧一点 */
+@media(max-width:380px){
+  .wrap{padding:14px 10px 60px}
+  .card{padding:14px 11px}
+  header.top h1{font-size:16px}
+}
 </style>
 </head>
 <body>
