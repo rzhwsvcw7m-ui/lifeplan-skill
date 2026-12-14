@@ -546,7 +546,7 @@ function planExam(d,inten,ev){
   const daySlots=[
     [7,30,7,50,'英语单词·记忆',(dn)=>`倒计时第${dn}/${days}天\n📖 具体做：${wordTxt}，过30个（新词+昨日复习）\n✅ 完成标准：会读会拼写，标记不熟词\n💡 ${pick(cheer.word,dn)}`],
     [8,0,mathEnd,0,'数学/基础 精讲 + 例题',(dn)=>`📖 具体做：${mathTxt}，跟一节精讲配套做例题\n💡 ${pick(cheer.math,dn)}\n时长约${mathH.toFixed(1)}小时`],
-    [mathEnd,0,mathEnd+1,0,mathTitle,(dn)=>`📖 具体做：重点攻「${weak||'薄弱模块'}」——${mathTxt}${(sPol&&sPol.book)?('；'+sPol.name+'配'+polTxt+'巩固'):''}做题${strong?('；优势科目「'+strong+'」只做保持性刷题'):''}\n💡 ${pick(cheer.weak,dn)}\n时长1小时`],
+    [mathEnd,0,mathEnd+1,0,'薄弱科目专项突破',(dn)=>`📖 具体做：重点攻「${weak||'薄弱模块'}」——${mathTxt}${(sPol&&sPol.book)?('；'+sPol.name+'配'+polTxt+'巩固'):''}做题${strong?('；优势科目「'+strong+'」只做保持性刷题'):''}\n💡 ${pick(cheer.weak,dn)}\n时长1小时`],
     [14,0,proEnd,0,majorName+' 阅读 + 笔记',(dn)=>`📖 具体做：${majTxt}，精读一节并整理成自己的笔记\n💡 ${pick(cheer.major,dn)}\n时长约${proH.toFixed(1)}小时`],
     [20,0,21,0,'错题整理 + 复盘打卡',(dn)=>`📖 具体做：整理今日错题（${(sMath&&sMath.book)?'含'+sMath.book+'错题':'各科错题'}）＋ 复盘打卡${sEng?'，顺手复习今天背过的词':''}\n💡 ${pick(cheer.review,dn)}\n时长1小时`]
   ];
