@@ -5,23 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LifePlan · 人生规划助手</title>
 <style>
+  /* ===== 深色（默认 / Apple Dark） ===== */
   :root{
     --bg:#0f1115; --card:#171a21; --card2:#1e222b; --line:#2a2f3a;
     --txt:#e8eaed; --sub:#9aa0ac; --brand:#5b8cff; --brand2:#7c6bff;
     --ok:#37d39b; --warn:#ffb454; --danger:#ff6b6b; --radius:16px;
+    /* 局部专用色 */
+    --pre:#0b0d11; --pre-txt:#b8c0cc; --field:#12151c; --field-f:#151922;
+    --del:#1b1f28; --placeholder:#6d7382; --lvbg:#12151c; --lvtxt:#7b8293;
+    /* 背景光晕 */
+    --glow1:#1b2030; --glow2:#1a1626;
+    color-scheme:dark;
   }
+  /* ===== 浅色（Apple Light，系统跟随） ===== */
+  @media (prefers-color-scheme:light){
+    :root:not([data-theme]){
+      --bg:#f2f2f7; --card:#ffffff; --card2:#f5f5f7; --line:#e2e2e8;
+      --txt:#1d1d1f; --sub:#86868b; --brand:#0071e3; --brand2:#6a5cff;
+      --ok:#34c759; --warn:#ff9f0a; --danger:#ff3b30;
+      --pre:#f5f5f7; --pre-txt:#3a3a3c; --field:#ffffff; --field-f:#ffffff;
+      --del:#f0f0f5; --placeholder:#aeaeb2; --lvbg:#f0f0f5; --lvtxt:#8a8a8e;
+      --glow1:#e6ebf6; --glow2:#f0e9f6;
+      color-scheme:light;
+    }
+  }
+  /* ===== 浅色（手动强制） ===== */
+  :root[data-theme="light"]{
+    --bg:#f2f2f7; --card:#ffffff; --card2:#f5f5f7; --line:#e2e2e8;
+    --txt:#1d1d1f; --sub:#86868b; --brand:#0071e3; --brand2:#6a5cff;
+    --ok:#34c759; --warn:#ff9f0a; --danger:#ff3b30;
+    --pre:#f5f5f7; --pre-txt:#3a3a3c; --field:#ffffff; --field-f:#ffffff;
+    --del:#f0f0f5; --placeholder:#aeaeb2; --lvbg:#f0f0f5; --lvtxt:#8a8a8e;
+    --glow1:#e6ebf6; --glow2:#f0e9f6;
+    color-scheme:light;
+  }
+  /* ===== 深色（手动强制） ===== */
+  :root[data-theme="dark"]{ color-scheme:dark; }
+
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    background:radial-gradient(1200px 600px at 80% -10%,#1b2030 0,transparent 60%),
-               radial-gradient(900px 500px at -10% 10%,#1a1626 0,transparent 55%),var(--bg);
-    color:var(--txt);min-height:100vh;line-height:1.6}
+    background:radial-gradient(1200px 600px at 80% -10%,var(--glow1) 0,transparent 60%),
+               radial-gradient(900px 500px at -10% 10%,var(--glow2) 0,transparent 55%),var(--bg);
+    color:var(--txt);min-height:100vh;line-height:1.6;
+    transition:background-color .4s ease,color .4s ease}
   .wrap{max-width:900px;margin:0 auto;padding:32px 20px 80px}
   header.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}
   .logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));
     display:grid;place-items:center;font-size:20px;box-shadow:0 6px 20px rgba(91,140,255,.35)}
   header.top h1{font-size:20px;margin:0}
   header.top p{margin:0;color:var(--sub);font-size:13px}
-  .lang-toggle{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;flex:0 0 auto}
+  .theme-toggle{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;flex:0 0 auto;margin-left:auto}
+  .theme-toggle button{background:var(--card2);color:var(--sub);padding:6px 10px;font-size:13px;border:none;cursor:pointer;line-height:1;transition:.15s}
+  .theme-toggle button.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+  .lang-toggle{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;flex:0 0 auto;margin-left:8px}
   .lang-toggle button{background:var(--card2);color:var(--sub);padding:6px 12px;font-size:12.5px;border:none;font-weight:600;cursor:pointer}
   .lang-toggle button.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:18px}
@@ -64,8 +100,8 @@
   .res{font-size:13.5px}
   .res b{color:var(--brand)}
   .ics-box{margin-top:20px}
-  .ics-box pre{background:#0b0d11;border:1px solid var(--line);border-radius:10px;padding:14px;
-    font-size:11.5px;color:#b8c0cc;max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+  .ics-box pre{background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:14px;
+    font-size:11.5px;color:var(--pre-txt);max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-all}
   .note{font-size:12.5px;color:var(--warn);background:rgba(255,180,84,.08);border:1px solid rgba(255,180,84,.25);
     padding:10px 12px;border-radius:10px;margin-top:14px}
   .privacy{font-size:12.5px;color:var(--ok);background:rgba(55,211,155,.07);border:1px solid rgba(55,211,155,.28);
@@ -78,14 +114,14 @@
   #subjBox{display:flex;flex-direction:column;gap:8px;margin-top:6px}
   .subj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto 30px;gap:8px;align-items:center;
     padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
-  .subj input{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#12151c;color:var(--txt)}
-  .subj input::placeholder{color:#6d7382}
-  .subj input:focus{border-color:var(--brand);background:#151922}
+  .subj input{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:var(--field);color:var(--txt)}
+  .subj input::placeholder{color:var(--placeholder)}
+  .subj input:focus{border-color:var(--brand);background:var(--field-f)}
   .s-del{width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:8px;
-    border:1px solid var(--line);background:#1b1f28;color:#8b93a3;font-size:17px;line-height:1;cursor:pointer;transition:.15s}
+    border:1px solid var(--line);background:var(--del);color:var(--sub);font-size:17px;line-height:1;cursor:pointer;transition:.15s}
   .s-del:hover{background:rgba(255,107,107,.12);border-color:#ff6b6b;color:#ff6b6b}
-  .s-lv{display:flex;gap:4px;background:#12151c;border:1px solid var(--line);border-radius:8px;padding:3px}
-  .s-lv .lv{border:none;background:transparent;color:#7b8293;padding:6px 10px;border-radius:6px;font-size:12.5px;cursor:pointer;transition:.15s}
+  .s-lv{display:flex;gap:4px;background:var(--lvbg);border:1px solid var(--line);border-radius:8px;padding:3px}
+  .s-lv .lv{border:none;background:transparent;color:var(--lvtxt);padding:6px 10px;border-radius:6px;font-size:12.5px;cursor:pointer;transition:.15s}
   .s-lv .lv.on[data-lv="strong"]{background:rgba(55,211,155,.16);color:#37d39b}
   .s-lv .lv.on[data-lv="weak"]{background:rgba(255,180,84,.16);color:#ffb454}
   .subj-hint{font-size:12.5px;color:var(--sub);line-height:1.6;margin-bottom:2px}
@@ -102,7 +138,8 @@
   .logo{width:36px;height:36px;font-size:18px}
   header.top h1{font-size:17px}
   header.top p{font-size:12px}
-  .lang-toggle{margin-left:auto}
+  .theme-toggle{margin-left:auto}
+  .lang-toggle{margin-left:8px}
   .card{padding:16px 14px;border-radius:14px}
 
   .steps{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;
@@ -134,6 +171,18 @@
   header.top h1{font-size:16px}
 }
 </style>
+<script>
+/* 主题提前应用，避免刷新闪烁（跟随系统 / 浅色 / 深色） */
+(function(){
+  try{
+    var m = localStorage.getItem('lifeplan-theme') || 'auto';
+    var r = document.documentElement;
+    if(m==='light') r.setAttribute('data-theme','light');
+    else if(m==='dark') r.setAttribute('data-theme','dark');
+    else r.removeAttribute('data-theme');
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -142,6 +191,11 @@
     <div>
       <h1 data-i18n="appTitle">LifePlan · 人生规划助手</h1>
       <p data-i18n="appSub">把模糊目标拆成可执行的每日任务 · 一键导出苹果日历</p>
+    </div>
+    <div class="theme-toggle" id="themeToggle" title="外观 / Appearance">
+      <button data-t="auto" class="on" title="跟随系统">🖥</button>
+      <button data-t="light" title="浅色">☀️</button>
+      <button data-t="dark" title="深色">🌙</button>
     </div>
     <div class="lang-toggle">
       <button id="btnZh" class="on">中文</button>
@@ -716,6 +770,32 @@ $('#nextBtn').onclick=()=>{
 };
 $('#prevBtn').onclick=()=>{ if(state.step>0) setStep(state.step-1); };
 
+/* 主题切换：跟随系统 / 浅色 / 深色 */
+function applyTheme(mode){
+  var r=document.documentElement;
+  if(mode==='light') r.setAttribute('data-theme','light');
+  else if(mode==='dark') r.setAttribute('data-theme','dark');
+  else r.removeAttribute('data-theme'); /* auto：跟随系统 prefers-color-scheme */
+  try{ localStorage.setItem('lifeplan-theme',mode); }catch(e){}
+  document.querySelectorAll('#themeToggle button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-t')===mode);
+  });
+}
+(function initTheme(){
+  var m='auto'; try{ m=localStorage.getItem('lifeplan-theme')||'auto'; }catch(e){}
+  applyTheme(m);
+  var box=document.getElementById('themeToggle');
+  if(box) box.querySelectorAll('button').forEach(function(b){
+    b.onclick=()=>applyTheme(b.getAttribute('data-t'));
+  });
+  /* 跟随系统时，系统主题变化实时生效 */
+  try{
+    var mq=window.matchMedia('(prefers-color-scheme: light)');
+    var onSys=()=>{ var cur='auto'; try{cur=localStorage.getItem('lifeplan-theme')||'auto';}catch(e){} if(cur==='auto') document.documentElement.removeAttribute('data-theme'); };
+    mq.addEventListener? mq.addEventListener('change',onSys) : mq.addListener(onSys);
+  }catch(e){}
+})();
+
 /* 语言切换 */
 $('#btnZh').onclick=()=>switchLang('zh');
 $('#btnEn').onclick=()=>switchLang('en');
@@ -1041,31 +1121,56 @@ function atTime(dt,h,m){ const d=new Date(dt); d.setHours(h,m,0,0); return d; }
 function icsTime(d){
   return `TZID=Asia/Shanghai:${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
 }
-function escICSObj(s){return String(s).replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');}
-function colorOf(sum){
-  if(/单词|英语|词汇|Vocab|Eng/i.test(sum)) return '74;144;217';
-  if(/数学|基础|Math|Basics/i.test(sum))    return '242;153;49';
-  if(/薄弱|政治|专项|Weak|Politics|focus/i.test(sum)) return '235;87;87';
-  if(/专业课|阅读|笔记|Reading|notes|Major/i.test(sum))return '55;180;120';
-  if(/复盘|错题|机动|review|Mistakes/i.test(sum))  return '150;120;220';
-  return '120;130;145';
+// 文本值转义：反斜杠必须先转，再转分号/逗号，换行转义为 \n（绝不留真实换行）
+function escICSObj(s){
+  return String(s==null?'':s)
+    .replace(/\\/g,'\\\\')
+    .replace(/;/g,'\\;')
+    .replace(/,/g,'\\,')
+    .replace(/\r\n|\r|\n/g,'\\n');
+}
+// RFC 5545 §3.1：内容行不得超过 75 字节（octets，非字符数），超长需折行，
+// 续行以 CRLF + 单个空格开头。中文 3 字节 / emoji 4 字节，必须按字节算。
+const _icsEnc=new TextEncoder();
+function icsFold(line){
+  const out=[]; let cur='', curBytes=0;
+  // 把转义序列整体当作不可分割单元，避免从 \n 中间切断
+  const toks=String(line).match(/\\[nN;,]|[\s\S]/gu)||[];
+  for(const tk of toks){
+    const b=_icsEnc.encode(tk).length;
+    const limit=out.length===0?75:74; // 续行首字节被空格占用
+    if(curBytes+b>limit){ out.push(cur); cur=tk; curBytes=b; }
+    else { cur+=tk; curBytes+=b; }
+  }
+  if(cur) out.push(cur);
+  return out.join('\r\n ');
 }
 function genICS(events, calName, calColor){
   const stamp=new Date();
   const z=`${stamp.getUTCFullYear()}${pad(stamp.getUTCMonth()+1)}${pad(stamp.getUTCDate())}T${pad(stamp.getUTCHours())}${pad(stamp.getUTCMinutes())}00Z`;
-  let s=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LifePlan//LifePlan Skill//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n`;
-  if(calName) s+=`X-WR-CALNAME:${escICSObj(calName)}\r\nX-WR-CALDESC:${escICSObj(t('cal_auto_desc'))}\r\n`;
-  if(calColor) s+=`X-APPLE-CALENDAR-COLOR:${calColor}\r\n`;
-  s+=`BEGIN:VTIMEZONE\r\nTZID=Asia/Shanghai\r\nBEGIN:STANDARD\r\nDTSTART:19700101T000000\r\nTZOFFSETFROM:+0800\r\nTZOFFSETTO:+0800\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\n`;
+  const L=[];
+  L.push('BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LifePlan//LifePlan Skill//EN','CALSCALE:GREGORIAN');
+  if(calName){ L.push(`X-WR-CALNAME:${escICSObj(calName)}`); L.push(`X-WR-CALDESC:${escICSObj(t('cal_auto_desc'))}`); }
+  // 日历整体颜色用 Apple 扩展属性（事件级 COLOR 非法，已移除）
+  if(calColor) L.push(`X-APPLE-CALENDAR-COLOR:${calColor}`);
+  L.push('BEGIN:VTIMEZONE','TZID:Asia/Shanghai','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0800','TZOFFSETTO:+0800','END:STANDARD','END:VTIMEZONE');
   events.forEach(e=>{
     const end=e.end ? new Date(e.end) : new Date(e.start.getTime()+(e.dur||30)*60000);
-    s+=`BEGIN:VEVENT\r\nUID:${e.uid}\r\nDTSTAMP:${z}\r\nDTSTART;${icsTime(e.start)}\r\nDTEND;${icsTime(end)}\r\n`;
-    s+=`SUMMARY:${escICSObj(e.sum)}\r\nDESCRIPTION:${escICSObj(e.desc)}\r\nCOLOR:${e.color||colorOf(e.sum)}\r\n`;
-    s+=`BEGIN:VALARM\r\nTRIGGER:-PT15M\r\nACTION:AUDIO\r\nDESCRIPTION:${escICSObj(t('alarm'))}\r\nEND:VALARM\r\n`;
-    s+=`BEGIN:VALARM\r\nTRIGGER:-PT15M\r\nACTION:DISPLAY\r\nDESCRIPTION:${escICSObj(t('alarm'))}\r\nEND:VALARM\r\nEND:VEVENT\r\n`;
+    L.push('BEGIN:VEVENT');
+    // UID 必须全局唯一且格式合法：此处 e.uid 已自带前缀，只补一个域名后缀
+    L.push(`UID:${String(e.uid).replace(/[^A-Za-z0-9._-]/g,'-')}@lifeplan.skill`);
+    L.push(`DTSTAMP:${z}`);
+    L.push(`DTSTART;${icsTime(e.start)}`);
+    L.push(`DTEND;${icsTime(end)}`);
+    L.push(`SUMMARY:${escICSObj(e.sum)}`);
+    L.push(`DESCRIPTION:${escICSObj(e.desc)}`);
+    // 只保留 DISPLAY 提醒（AUDIO 需 ATTACH，严格解析器会拒）
+    L.push('BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY',`DESCRIPTION:${escICSObj(t('alarm'))}`,'END:VALARM');
+    L.push('END:VEVENT');
   });
-  s+=`END:VCALENDAR`;
-  return s;
+  L.push('END:VCALENDAR');
+  // 统一 CRLF + 75 字节折行，结尾补一个空行
+  return L.map(icsFold).join('\r\n')+'\r\n\r\n';
 }
 
 /* 下载 / 复制 */
